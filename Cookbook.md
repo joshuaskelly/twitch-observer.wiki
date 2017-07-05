@@ -10,7 +10,7 @@ Welcome to the Cookbook! Below you will find small examples/snippets (recipes) t
 
 ## Voting
 
-The vote bot will join a channel and call a vote. Votes can be cast for 60 seconds and then the result will be displayed.
+The vote bot will join a channel and call a vote. Votes can be cast for 60 seconds and then the result will be displayed. Votes can be changed, but will only be tallied once.
 
 ```python
 import time
