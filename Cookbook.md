@@ -5,6 +5,7 @@ Welcome to the Cookbook! Below you will find small examples/snippets (recipes) t
 # Table of Contents
 
 - [Voting](#voting)
+- [Whisper Translator](#whisper-translator)
 
 # Recipes
 
@@ -64,11 +65,11 @@ from twitchobserver import Observer
 
 gs = goslate.Goslate()
 
-nick = 'nick'
+nick = 'user_nick'
 channel = 'channel'
 native_lang_id = 'en'
 
-with Observer('Nick', 'oauth:abcdefghijklmnopqrstuvwxyz0123') as observer:
+with Observer('bot_nick', 'oauth:abcdefghijklmnopqrstuvwxyz0123') as observer:
     observer.join_channel(channel)
 
     while True:
