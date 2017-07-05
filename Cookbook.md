@@ -4,6 +4,8 @@ Welcome to the Cookbook! Below you will find small examples/snippets (recipes) t
 
 # Table of Contents
 
+- [Voting](#voting)
+
 # Recipes
 
 ## Voting
