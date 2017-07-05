@@ -64,11 +64,11 @@ from twitchobserver import Observer
 
 gs = goslate.Goslate()
 
-nick = 'joshuaskelly'
-channel = 'joshuaskelly'
+nick = 'nick'
+channel = 'channel'
 native_lang_id = 'en'
 
-with Observer('SkellyTwitchBot', 'oauth:ea992blyii2rsxu9jhduah29wh5kok') as observer:
+with Observer('Nick', 'oauth:abcdefghijklmnopqrstuvwxyz0123') as observer:
     observer.join_channel(channel)
 
     while True:
