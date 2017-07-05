@@ -67,5 +67,6 @@ with Observer('TwitchChatBot', 'oauth:abcdefghijklmnopqrstuvwxyz0123') as observ
             time.sleep(1)
 
         except KeyboardInterrupt:
+            observer.leave_channel('channel')
             break
 ```
