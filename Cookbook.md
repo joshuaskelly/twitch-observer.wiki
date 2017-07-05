@@ -56,3 +56,33 @@ else:
 observer.leave_channel('channel')
 observer.stop()
 ```
+
+## Whisper Translator
+```python
+import goslate
+from twitchobserver import Observer
+
+gs = goslate.Goslate()
+
+nick = 'joshuaskelly'
+channel = 'joshuaskelly'
+native_lang_id = 'en'
+
+with Observer('SkellyTwitchBot', 'oauth:ea992blyii2rsxu9jhduah29wh5kok') as observer:
+    observer.join_channel(channel)
+
+    while True:
+        try:
+            for event in observer.get_events():
+                if event.type == 'TWITCHCHATMESSAGE' and event.nickname != observer._nickname and event.message:
+                    language_id = gs.detect(event.message)
+
+                    if language_id != native_lang_id:
+                        translation = gs.translate(event.message, native_lang_id)
+                        language_name = gs.get_languages()[language_id]
+
+                        observer.send_whisper(nick, '{}({}): {}'.format(event.nickname, language_name, translation))
+
+        except KeyboardInterrupt:
+            observer.leave_channel(channel)
+```
