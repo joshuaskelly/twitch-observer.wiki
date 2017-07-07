@@ -60,7 +60,7 @@ observer.stop()
 
 ## Whisper Translator
 
-The Whisper Translator bot will whisper chat translations to you in your native language. Note the example uses the Google Translate API which requires an account, but should be easily adaptable to any translation service.
+The Whisper Translator bot will translate chat to your native language and whisper it to you. Note the example uses the Google Translate API which requires an account, but should be easily adaptable to any translation service.
 
 ```python
 import goslate
