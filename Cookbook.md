@@ -6,6 +6,7 @@ Welcome to the Cookbook! Below you will find small examples/snippets (recipes) t
 
 - [Voting](#voting)
 - [Whisper Translator](#whisper-translator)
+- [Information Displayer](#information-displayer)
 
 # Recipes
 
@@ -89,4 +90,41 @@ with Observer('bot_nick', 'oauth:abcdefghijklmnopqrstuvwxyz0123') as observer:
 
         except KeyboardInterrupt:
             observer.leave_channel(channel)
+```
+
+## Information Displayer
+
+With the Information Displayer Bot you can display random information at regular time intervalls to all the users in a chat. **Note:** Make sure you do not hit Twitchs internal sending limit of 20 messages per 30 seconds.
+
+```python
+
+import time
+import random
+from twitchobserver import Observer
+
+# Define the messages to display.
+messages = [
+    "This is an example message to be displayed in chat.",
+    "This is an example message that has an URL in it: https://github.com/JoshuaSkelly/twitch-observer/",
+    "This is a very very very very very very very very very very very very very very very very very very very very very very very very very long message. Probably too long :)"
+]
+
+# Send a message every ten minutes.
+messageSendInterval = 10 * 60
+
+with Observer("nickname", "oauth:abcdefghijklmnopqrstuvwxyz0123") as observer:
+    observer.join_channel("channel")
+
+    while True:
+        try:
+            currentTime = time.time()
+
+            if currentTime - lastTimeMessagedSend >= messageSendInterval:
+                randomMessage = messages[random.randint(0, len(messages) - 1)]
+                observer.send_message(randomMessage, "channel")
+
+                lastTimeMessagedSend = currentTime
+                
+        except KeyboardInterrupt:
+            observer.leave_channel("channel")
 ```
