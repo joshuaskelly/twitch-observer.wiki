@@ -127,4 +127,5 @@ with Observer("nickname", "oauth:abcdefghijklmnopqrstuvwxyz0123") as observer:
                 
         except KeyboardInterrupt:
             observer.leave_channel("channel")
+            break
 ```
