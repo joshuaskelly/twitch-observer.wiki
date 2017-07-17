@@ -7,6 +7,7 @@ Welcome to the Cookbook! Below you will find small examples/snippets (recipes) t
 - [Voting](#voting)
 - [Whisper Translator](#whisper-translator)
 - [Information Displayer](#information-displayer)
+- [Spam Filter](#spam-filter)
 
 # Recipes
 
@@ -124,6 +125,38 @@ with Observer("nickname", "oauth:abcdefghijklmnopqrstuvwxyz0123") as observer:
                 observer.send_message(randomMessage, "channel")
 
                 lastTimeMessagedSend = currentTime
+                
+        except KeyboardInterrupt:
+            observer.leave_channel("channel")
+            break
+```
+
+## Spam Filter
+With the Spam Filter Bot you can timeout users that are probably writing in upper case.
+
+```python
+from twitchobserver import Observer
+
+with Observer("nickname", "oauth:abcdefghijklmnopqrstuvwxyz0123") as observer:
+    observer.join_channel("channel")
+
+    while True:
+        try:
+            for event in observer.get_events():
+                if event.type == "TWITCHCHATMESSAGE":
+                    # For every character in the message check if its an upper case
+                    if len(event.message) <= 6:
+                        continue
+
+                    upperCaseCount = 0
+                    for character in event.message:
+                        if character.isalpha():
+                            if character.isupper():
+                                upperCaseCount += 1
+
+                    if upperCaseCount / len(event.message) >= 0.75:
+                        observer.send_message("{}. Please do not write in upper case!")
+                        observer.timout_user(event.nickname, event.channel, 120)
                 
         except KeyboardInterrupt:
             observer.leave_channel("channel")
