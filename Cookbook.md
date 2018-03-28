@@ -95,7 +95,7 @@ with Observer('bot_nick', 'oauth:abcdefghijklmnopqrstuvwxyz0123') as observer:
 
 ## Information Displayer
 
-With the Information Displayer Bot you can display random information at regular time intervalls to all the users in a chat. **Note:** Make sure you do not hit Twitchs internal sending limit of 20 messages per 30 seconds.
+With the Information Displayer Bot you can display random information at regular time intervals to all the users in a chat. **Note:** Make sure you do not hit Twitch's internal sending limit of 20 messages per 30 seconds.
 
 ```python
 
