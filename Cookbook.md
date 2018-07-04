@@ -8,6 +8,7 @@ Welcome to the Cookbook! Below you will find small examples/snippets (recipes) t
 - [Whisper Translator](#whisper-translator)
 - [Information Displayer](#information-displayer)
 - [Spam Filter](#spam-filter)
+- [Using Decorators](#using-decorators)
 
 # Recipes
 
@@ -161,4 +162,24 @@ with Observer("nickname", "oauth:abcdefghijklmnopqrstuvwxyz0123") as observer:
         except KeyboardInterrupt:
             observer.leave_channel("channel")
             break
+```
+
+## Using Decorators
+As of version `0.8.0` it is now possible to use the decorator pattern to handle events.
+
+```
+from twitchobserver import Observer, ChatEventType
+
+observer = Observer("nickname", "oauth:abcdefghijklmnopqrstuvwxyz0123")
+
+@observer.on_command(ChatEventType.TWITCHCHATMESSAGE)
+def handle_message(event):
+    print(event.nickname, event.message)
+
+observer.join_channel("channel")
+observer.start()
+
+# Wait
+
+observer.stop()
 ```
