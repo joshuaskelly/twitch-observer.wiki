@@ -167,7 +167,7 @@ with Observer("nickname", "oauth:abcdefghijklmnopqrstuvwxyz0123") as observer:
 ## Using Decorators
 As of version `0.8.0` it is now possible to use the decorator pattern to handle events.
 
-```
+```python
 from twitchobserver import Observer, ChatEventType
 
 observer = Observer("nickname", "oauth:abcdefghijklmnopqrstuvwxyz0123")
